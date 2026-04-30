@@ -1,4 +1,3 @@
-import React from 'react';
 import { useProgress } from '@react-three/drei';
 import { Palette, Image as ImageIcon } from 'lucide-react';
 

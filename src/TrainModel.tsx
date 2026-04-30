@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { useGLTF, useTexture } from '@react-three/drei';
 import * as THREE from 'three';
 import { useMemo } from 'react';
@@ -12,7 +12,7 @@ interface TrainModelProps {
 
 export function TrainModel({ color, brand, doorWindowColor, ...props }: TrainModelProps) {
   // Use a try-catch pattern or handle loading errors gracefully if model doesn't exist yet
-  const { scene, nodes, materials } = useGLTF('/models/cc_206_ge-cm20emp_locomotive_-_pt._kai.glb');
+  const { scene, materials } = useGLTF('/models/cc_206_ge-cm20emp_locomotive_-_pt._kai.glb');
 
   // Load brand texture
   const brandTexture = useTexture('/textures/bni.png');
@@ -73,7 +73,7 @@ export function TrainModel({ color, brand, doorWindowColor, ...props }: TrainMod
           const targetMaterials = ['cat_bodi_oranye', 'cat_bodi_putih', 'kaca_glass', 'cat_bodi_merah', 'cat_bodi_biru'];
           if (targetMaterials.includes(material.name)) {
             // Get original material from the materials object to always start fresh
-            const originalMat = materials[material.name];
+            const originalMat = materials[material.name] as THREE.MeshStandardMaterial;
             if (originalMat) {
               const newMat = originalMat.clone();
 
